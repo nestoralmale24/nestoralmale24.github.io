@@ -278,6 +278,38 @@
       ]
     },
     {
+      "_block": "news",
+      "id": "blog",
+      "title": "Blog",
+      "nav": "",
+      "limit": 5,
+      "more_label": "Show more",
+      "items": [
+        {
+          "date": "2026-11-28",
+          "title": "PodaAI",
+          "tag": "Project",
+          "color": "#78F04C",
+          "text": "Just launch my new app.\n\nCheck it !!!",
+          "image": "",
+          "image_alt": "",
+          "url": "https://nestoralmale24.github.io/PodaAI/",
+          "link_label": ""
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Python Essentials 2 ",
+          "tag": "Certification",
+          "color": "",
+          "text": "I’m happy to share that I’ve obtained a new certification: Python Essentials 2 from Cisco!\n\nAt a time when everything seems to revolve solely around AI, agents, and frameworks, it’s always good to go back to the fundamentals and brush up on the \"raw\" language.\nTruly understanding what happens under the hood remains key to writing better code and debugging effectively when things get tough.\n\nKeep going. 💻🐍🔜",
+          "image": "",
+          "image_alt": "",
+          "url": "https://www.credly.com/badges/6625e827-bda5-474d-b67d-e504c543dab8/linked_in_profile",
+          "link_label": ""
+        }
+      ]
+    },
+    {
       "_block": "certs",
       "id": "certs",
       "title": "Certifications",
