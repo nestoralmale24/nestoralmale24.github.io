@@ -4,8 +4,8 @@
 Static personal portfolio site. Single `index.html` entrypoint + `portfolio-details/` sub-pages. No build step — files are served as-is by GitHub Pages.
 
 ## Deploy
-- Deploys on push to `main` via `.github/workflows/jekyll-gh-pages.yml`
-- Jekyll build is a passthrough — no `_config.yml`, no Jekyll plugins. It just copies static files to `_site`.
+- GitHub Pages publishes straight from the `main` branch (Pages source: "Deploy from a branch", root). GitHub's built-in "pages build and deployment" run does it in ~30-60 s. There is no workflow file in the repo.
+- `.nojekyll` is present, so files are served as-is.
 - Live at: `https://nestoralmale24.github.io`
 
 ## Structure
