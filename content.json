@@ -2,7 +2,12 @@
   "profile": {
     "name": "Néstor Almalé",
     "role": "AI-Solutions Software Developer",
-    "typed": ["Java & Spring Boot", "Python & Generative AI", "Monolith → microservices", "Big Data & AI workflows"],
+    "typed": [
+      "Java & Spring Boot",
+      "Python & Generative AI",
+      "Monolith → microservices",
+      "Big Data & AI workflows"
+    ],
     "avatar": "/assets/nestor-avatar.jpg",
     "email": "nestordic2004@gmail.com",
     "linkedin": "https://www.linkedin.com/in/nestoralmale24",
@@ -22,9 +27,24 @@
       "🧩 Now also designing skills and agent architectures for AI-driven development projects."
     ],
     "stats": [
-      { "value": 2, "suffix": "+", "label": "years of experience", "auto": "none" },
-      { "value": 0, "suffix": "", "label": "certifications", "auto": "certs" },
-      { "value": 0, "suffix": "", "label": "from Anthropic", "auto": "anthropic" }
+      {
+        "value": 2,
+        "suffix": "+",
+        "label": "years of experience",
+        "auto": "none"
+      },
+      {
+        "value": 0,
+        "suffix": "",
+        "label": "certifications",
+        "auto": "certs"
+      },
+      {
+        "value": 0,
+        "suffix": "",
+        "label": "from Anthropic",
+        "auto": "anthropic"
+      }
     ]
   },
   "sections": [
@@ -45,14 +65,22 @@
               "when": "Jun 2026 – Present · 5 months",
               "title": "Software Developer | Microservices | AI-Assisted Development",
               "text": "Accelerating legacy system migrations using Generative AI for code refactoring, business logic modernization, and automated unit testing.",
-              "tags": ["Artificial intelligence", "Microservices"],
+              "tags": [
+                "Artificial intelligence",
+                "Microservices"
+              ],
               "current": true
             },
             {
               "when": "Mar 2024 – Jun 2026 · 2 years 4 months",
               "title": "Full Stack Software Developer in the Public Sector",
               "text": "Participation in the development of various tasks across different projects throughout their entire lifecycle — from requirements gathering and architecture design to implementing business logic, API integration, and production deployment using Java, Spring Boot, and Angular.",
-              "tags": ["Angular CLI", "Java", "Spring Boot", "Angular"],
+              "tags": [
+                "Angular CLI",
+                "Java",
+                "Spring Boot",
+                "Angular"
+              ],
               "current": false
             }
           ]
@@ -76,7 +104,10 @@
               "when": "Oct 2026 – Present",
               "title": "Master in Artificial Intelligence & Big Data",
               "text": "",
-              "tags": ["Artificial intelligence", "Big Data"],
+              "tags": [
+                "Artificial intelligence",
+                "Big Data"
+              ],
               "current": true
             }
           ]
@@ -92,7 +123,10 @@
               "when": "Sep 2022 – Jun 2024",
               "title": "Higher Degree in Multi-Platform Application Development",
               "text": "Computer Programming",
-              "tags": ["Multi-platform development", "Programming"],
+              "tags": [
+                "Multi-platform development",
+                "Programming"
+              ],
               "current": false
             }
           ]
@@ -105,12 +139,36 @@
       "title": "What I do",
       "nav": "What I do",
       "items": [
-        { "icon": "🏗️", "title": "Architecture", "text": "Migrating monoliths to scalable Java microservices." },
-        { "icon": "🤖", "title": "AI workflows", "text": "Python + Generative AI for refactoring and business-logic modernization." },
-        { "icon": "🧠", "title": "AI agents & prompts", "text": "Creating and managing AI agents and prompts." },
-        { "icon": "🧩", "title": "Agent skills & architectures", "text": "Reusable skills for AI agents, MCP integrations and multi-agent workflows." },
-        { "icon": "🧪", "title": "Testing", "text": "Automated unit-test generation with AI assistance." },
-        { "icon": "📊", "title": "Big Data", "text": "Combining architectural best practices with Big Data and AI pipelines." }
+        {
+          "icon": "🏗️",
+          "title": "Architecture",
+          "text": "Migrating monoliths to scalable Java microservices."
+        },
+        {
+          "icon": "🤖",
+          "title": "AI workflows",
+          "text": "Python + Generative AI for refactoring and business-logic modernization."
+        },
+        {
+          "icon": "🧠",
+          "title": "AI agents & prompts",
+          "text": "Creating and managing AI agents and prompts."
+        },
+        {
+          "icon": "🧩",
+          "title": "Agent skills & architectures",
+          "text": "Reusable skills for AI agents, MCP integrations and multi-agent workflows."
+        },
+        {
+          "icon": "🧪",
+          "title": "Testing",
+          "text": "Automated unit-test generation with AI assistance."
+        },
+        {
+          "icon": "📊",
+          "title": "Big Data",
+          "text": "Combining architectural best practices with Big Data and AI pipelines."
+        }
       ]
     },
     {
@@ -122,40 +180,101 @@
         {
           "title": "Languages & frameworks",
           "chips": [
-            { "name": "Java", "color": "#FFB347" },
-            { "name": "Spring Boot", "color": "#6DB33F" },
-            { "name": "Python", "color": "#4CC9F0" },
-            { "name": "Angular", "color": "#FF5C6C" },
-            { "name": "Hibernate", "color": "#B0A27A" }
+            {
+              "name": "Java",
+              "color": "#FFB347"
+            },
+            {
+              "name": "Spring Boot",
+              "color": "#6DB33F"
+            },
+            {
+              "name": "Python",
+              "color": "#4CC9F0"
+            },
+            {
+              "name": "Angular",
+              "color": "#FF5C6C"
+            },
+            {
+              "name": "Hibernate",
+              "color": "#B0A27A"
+            }
           ]
         },
         {
           "title": "Databases",
           "chips": [
-            { "name": "Oracle", "color": "#FF5C4D" },
-            { "name": "MySQL", "color": "#5FA3D8" }
+            {
+              "name": "Oracle",
+              "color": "#FF5C4D"
+            },
+            {
+              "name": "MySQL",
+              "color": "#5FA3D8"
+            }
           ]
         },
         {
           "title": "DevOps & tools",
           "chips": [
-            { "name": "Docker", "color": "#2496ED" },
-            { "name": "Jenkins", "color": "#F5C242" },
-            { "name": "Git", "color": "#F05133" },
-            { "name": "GitHub", "color": "var(--ink)" }
+            {
+              "name": "Docker",
+              "color": "#2496ED"
+            },
+            {
+              "name": "Jenkins",
+              "color": "#F5C242"
+            },
+            {
+              "name": "Git",
+              "color": "#F05133"
+            },
+            {
+              "name": "GitHub",
+              "color": "var(--ink)"
+            }
           ]
         },
         {
           "title": "AI-assisted development",
           "chips": [
-            { "name": "Claude Code", "color": "#FF9B6B" },
-            { "name": "GitHub Copilot", "color": "#8B7CFF" },
-            { "name": "MCP", "color": "#4CC9F0" }
+            {
+              "name": "Claude Code",
+              "color": "#FF9B6B"
+            },
+            {
+              "name": "GitHub Copilot",
+              "color": "#8B7CFF"
+            },
+            {
+              "name": "MCP",
+              "color": "#4CC9F0"
+            }
           ]
         }
       ],
-      "marquee_top": ["Java", "Spring Boot", "Python", "Angular", "Hibernate", "Oracle", "MySQL", "Microservices", "Generative AI", "Big Data"],
-      "marquee_bottom": ["Docker", "Jenkins", "Git", "GitHub", "Claude Code", "GitHub Copilot", "MCP"]
+      "marquee_top": [
+        "Java",
+        "Spring Boot",
+        "Python",
+        "Angular",
+        "Hibernate",
+        "Oracle",
+        "MySQL",
+        "Microservices",
+        "Generative AI",
+        "Big Data"
+      ],
+      "marquee_bottom": [
+        "Docker",
+        "Jenkins",
+        "Git",
+        "GitHub",
+        "Claude Code",
+        "GitHub Copilot",
+        "MCP"
+      ]
     },
     {
       "_block": "certs",
@@ -163,18 +282,138 @@
       "title": "Certifications",
       "nav": "Certifications",
       "items": [
-        { "title": "Claude Partner Badge — Claude Code", "issuer": "Anthropic", "logo": "anthropic", "image": "", "color": "#FF9B6B", "url": "https://www.credly.com/badges/e4e16883-83c3-4e5e-bddf-422f3bb7538e/linked_in_profile", "featured": true, "pill": "Partner badge", "tagline": "Scoping, deploying, configuring and running Claude Code end-to-end for clients · 8 courses + capstone assessment · Valid until May 2027" },
-        { "title": "Model Context Protocol: Advanced Topics", "issuer": "Anthropic", "logo": "anthropic", "image": "", "color": "#FF9B6B", "url": "https://verify.skilljar.com/c/rqpo78rz9gee", "featured": false, "pill": "", "tagline": "" },
-        { "title": "Claude Code in Action", "issuer": "Anthropic", "logo": "anthropic", "image": "", "color": "#FF9B6B", "url": "https://verify.skilljar.com/c/4j3kgzim5gtk", "featured": false, "pill": "", "tagline": "" },
-        { "title": "Building with the Claude API", "issuer": "Anthropic", "logo": "anthropic", "image": "", "color": "#FF9B6B", "url": "https://verify.skilljar.com/c/wwackuab3hss", "featured": false, "pill": "", "tagline": "" },
-        { "title": "AI Capabilities and Limitations", "issuer": "Anthropic", "logo": "anthropic", "image": "", "color": "#FF9B6B", "url": "https://verify.skilljar.com/c/p5c2c3j27cx6", "featured": false, "pill": "", "tagline": "" },
-        { "title": "AI Fluency for Builders", "issuer": "Anthropic", "logo": "anthropic", "image": "", "color": "#FF9B6B", "url": "https://verify.skilljar.com/c/43jb8ggdd27y", "featured": false, "pill": "", "tagline": "" },
-        { "title": "GitHub Copilot", "issuer": "Hiberus", "logo": "hiberus", "image": "", "color": "var(--cyan)", "url": "", "featured": false, "pill": "", "tagline": "" },
-        { "title": "Java SE 17", "issuer": "Oracle", "logo": "oracle", "image": "", "color": "#C74634", "url": "", "featured": false, "pill": "", "tagline": "" },
-        { "title": "Python Essentials 2", "issuer": "Cisco · Python Institute", "logo": "cisco", "image": "", "color": "#1BA0D7", "url": "https://www.credly.com/badges/6625e827-bda5-474d-b67d-e504c543dab8/linked_in_profile", "featured": false, "pill": "", "tagline": "" },
-        { "title": "Certified Scrum Product Owner®", "issuer": "Scrum Manager", "logo": "scrummanager", "image": "", "color": "var(--amber)", "url": "https://scrummanager.com/website/c/profile/member.php?id=50197", "featured": false, "pill": "", "tagline": "" },
-        { "title": "Agile Scrum Master", "issuer": "Scrum Manager", "logo": "scrummanager", "image": "", "color": "var(--amber)", "url": "https://scrummanager.com/website/c/profile/member.php?id=50197", "featured": false, "pill": "", "tagline": "" },
-        { "title": "English B2", "issuer": "Trinity", "logo": "trinity", "image": "", "color": "#4CC9F0", "url": "", "featured": false, "pill": "", "tagline": "" }
+        {
+          "title": "Claude Partner Badge — Claude Code",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://www.credly.com/badges/e4e16883-83c3-4e5e-bddf-422f3bb7538e/linked_in_profile",
+          "featured": true,
+          "pill": "Partner badge",
+          "tagline": "Scoping, deploying, configuring and running Claude Code end-to-end for clients · 8 courses + capstone assessment · Valid until May 2027"
+        },
+        {
+          "title": "Python Essentials 2",
+          "issuer": "Cisco · Python Institute",
+          "logo": "cisco",
+          "image": "",
+          "color": "#1BA0D7",
+          "url": "https://www.credly.com/badges/6625e827-bda5-474d-b67d-e504c543dab8/linked_in_profile",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Model Context Protocol: Advanced Topics",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/rqpo78rz9gee",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Claude Code in Action",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/4j3kgzim5gtk",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Building with the Claude API",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/wwackuab3hss",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "AI Capabilities and Limitations",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/p5c2c3j27cx6",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "AI Fluency for Builders",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/43jb8ggdd27y",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "GitHub Copilot",
+          "issuer": "Hiberus",
+          "logo": "hiberus",
+          "image": "",
+          "color": "var(--cyan)",
+          "url": "",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Java SE 17",
+          "issuer": "Oracle",
+          "logo": "oracle",
+          "image": "",
+          "color": "#C74634",
+          "url": "",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Certified Scrum Product Owner®",
+          "issuer": "Scrum Manager",
+          "logo": "scrummanager",
+          "image": "",
+          "color": "var(--amber)",
+          "url": "https://scrummanager.com/website/c/profile/member.php?id=50197",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Agile Scrum Master",
+          "issuer": "Scrum Manager",
+          "logo": "scrummanager",
+          "image": "",
+          "color": "var(--amber)",
+          "url": "https://scrummanager.com/website/c/profile/member.php?id=50197",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "English B2",
+          "issuer": "Trinity",
+          "logo": "trinity",
+          "image": "",
+          "color": "#4CC9F0",
+          "url": "",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        }
       ]
     }
   ],
