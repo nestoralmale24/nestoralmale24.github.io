@@ -263,6 +263,7 @@ html.nl-on .nl{display:grid;place-items:center;position:fixed;inset:0;z-index:99
 .nl-ctrl button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .nl-ctrl button:disabled{opacity:.4;cursor:default}
 html.nl-hold h1 .ch,html.nl-hold .ring{animation-play-state:paused}
+.about-side.free{max-width:760px}
 </style>
 </head>
 <body>
@@ -362,15 +363,7 @@ html.nl-hold h1 .ch,html.nl-hold .ring{animation-play-state:paused}
 
 <nav>
   <a class="logo" href="#top">NA<span>.</span></a>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#what">What I do</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#certs">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <ul id="navlinks"></ul>
   <button class="tg" id="theme" type="button" aria-label="Toggle light / dark mode"><span class="sun">☀️</span><span class="moon">🌙</span></button>
 </nav>
 
@@ -378,13 +371,13 @@ html.nl-hold h1 .ch,html.nl-hold .ring{animation-play-state:paused}
   <div class="stick">
     <canvas id="world" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <div class="me"><span class="ring"><img src="assets/nestor-avatar.jpg" alt="Néstor Almalé" width="104" height="104"></span></div>
-      <h1 id="name" aria-label="Néstor Almalé"></h1>
-      <p class="role">AI-Solutions Software Developer<br><b id="typed"></b><span class="caret"></span></p>
+      <div class="me"><span class="ring"><img id="avatar" src="assets/nestor-avatar.jpg" alt="" width="104" height="104"></span></div>
+      <h1 id="name"></h1>
+      <p class="role"><span id="role"></span><br><b id="typed"></b><span class="caret"></span></p>
       <div class="btns">
-        <a class="btn primary" href="https://www.linkedin.com/in/nestoralmale24" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn primary" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" data-email href="#">Email</a>
-        <a class="btn" href="https://github.com/nestoralmale24" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="status" aria-hidden="true">
@@ -397,133 +390,110 @@ html.nl-hold h1 .ch,html.nl-hold .ring{animation-play-state:paused}
 
 <section class="s" id="about">
   <div class="wrap">
-    <h2>About me</h2>
+    <h2 id="aboutTitle"></h2>
     <div class="about-grid">
-      <div><p class="lit" id="lit">Software developer with 2+ years of experience in <em class="hot">Java</em> and <em class="hot">Spring Boot</em>, now focusing my career on <em class="hot">architecture</em>, <em class="hot">Python</em>, <em class="hot">Big Data</em> and <em class="hot">AI</em>.</p>
-        <figure class="portrait" id="portrait"><div class="ph"><img src="assets/nestor-claude-figure.webp" alt="Néstor Almalé as a Claude Code edition action figure" loading="lazy" width="340" height="453"><div class="tiles" aria-hidden="true"></div></div></figure></div>
-      <div class="about-side">
-        <p>At Hiberus I use Python scripts and AI-powered workflows to streamline and automate the migration of monoliths to modern, scalable Java microservices architectures.</p>
-        <p>My focus: applying Python and AI tools to intelligent code refactoring and unit-test automation, combining architectural best practices with Big Data and AI workflows.</p>
-        <p>🚀 Accelerating legacy-system migrations with Generative AI: code refactoring, business-logic modernization and automated unit testing.</p>
-        <p>🧩 Now also designing skills and agent architectures for AI-driven development projects.</p>
-        <div class="stats">
-          <div class="stat"><b data-to="2" data-suf="+">0</b><small>years of experience</small></div>
-          <div class="stat"><b data-to="12">0</b><small>certifications</small></div>
-          <div class="stat"><b data-to="6">0</b><small>from Anthropic</small></div>
-        </div>
-      </div>
+      <div><p class="lit" id="lit"></p>
+        <figure class="portrait" id="portrait"><div class="ph"><img id="portraitImg" alt="" loading="lazy" width="340" height="453"><div class="tiles" aria-hidden="true"></div></div></figure></div>
+      <div class="about-side" id="aboutSide"></div>
     </div>
   </div>
 </section>
 
-<section class="s" id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
-    <div class="org"><span class="logo-h hib" role="img" aria-label="hiberus"><svg viewBox="0 0 554 412" aria-hidden="true"><use href="#hib"/></svg></span><div><h3><a href="https://www.linkedin.com/company/2457666/" target="_blank" rel="noopener">Hiberus</a></h3><p>Full-time · 2 years 9 months<br>Zaragoza, Aragón, Spain · Hybrid</p></div></div>
-    <ol class="tl" id="tl">
-      <li class="now"><span class="pin"></span><div class="tc"><div class="when">Jun 2026 – Present · 5 months</div><h3>Software Developer | Microservices | AI-Assisted Development</h3><p>Accelerating legacy system migrations using Generative AI for code refactoring, business logic modernization, and automated unit testing.</p><div class="tags"><span>Artificial intelligence</span><span>Microservices</span></div></div></li>
-      <li><span class="pin"></span><div class="tc"><div class="when">Mar 2024 – Jun 2026 · 2 years 4 months</div><h3>Full Stack Software Developer in the Public Sector</h3><p>Participation in the development of various tasks across different projects throughout their entire lifecycle — from requirements gathering and architecture design to implementing business logic, API integration, and production deployment using Java, Spring Boot, and Angular.</p><div class="tags"><span>Angular CLI</span><span>Java</span><span>Spring Boot</span><span>Angular</span></div></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="s" id="education">
-  <div class="wrap">
-    <h2>Education</h2>
-    <div class="org"><span class="logo-h cdfp" role="img" aria-label="Campus Digital FP"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFC72C" d="M30 14H62L52 48 34 84 22 46Z"/><path fill="#F39C12" d="M62 14 70 12 82 40 70 86 52 48Z"/><path fill="#FFB000" d="M52 48 70 86 34 84Z"/></svg></span><div><h3>Campus Digital FP</h3><p>Currently studying</p></div></div>
-    <ol class="tl">
-      <li class="now"><span class="pin"></span><div class="tc"><div class="when">Oct 2026 – Present</div><h3>Master in Artificial Intelligence &amp; Big Data</h3><div class="tags"><span>Artificial intelligence</span><span>Big Data</span></div></div></li>
-    </ol>
-    <div class="org"><span class="logo-h cesur" role="img" aria-label="Cesur"><svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="54" text-anchor="middle" textLength="80" lengthAdjust="spacingAndGlyphs" font-family="Montserrat,'Arial Black',Arial,sans-serif" font-weight="800" font-size="27" fill="#fff">CESUR</text><text x="50" y="70" text-anchor="middle" textLength="80" lengthAdjust="spacingAndGlyphs" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="9.5" fill="#F7C600">Tu Centro Oficial de FP</text></svg></span><div><h3>Cesur</h3><p>Completed</p></div></div>
-    <ol class="tl">
-      <li><span class="pin"></span><div class="tc"><div class="when">Sep 2022 – Jun 2024</div><h3>Higher Degree in Multi-Platform Application Development</h3><p>Computer Programming</p><div class="tags"><span>Multi-platform development</span><span>Programming</span></div></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="s" id="what">
-  <div class="wrap">
-    <h2>What I do</h2>
-    <div class="cards">
-      <article class="card"><span class="ic">🏗️</span><h3>Architecture</h3><p>Migrating monoliths to scalable Java microservices.</p></article>
-      <article class="card"><span class="ic">🤖</span><h3>AI workflows</h3><p>Python + Generative AI for refactoring and business-logic modernization.</p></article>
-      <article class="card"><span class="ic">🧠</span><h3>AI agents &amp; prompts</h3><p>Creating and managing AI agents and prompts.</p></article>
-      <article class="card"><span class="ic">🧩</span><h3>Agent skills &amp; architectures</h3><p>Reusable skills for AI agents, MCP integrations and multi-agent workflows.</p></article>
-      <article class="card"><span class="ic">🧪</span><h3>Testing</h3><p>Automated unit-test generation with AI assistance.</p></article>
-      <article class="card"><span class="ic">📊</span><h3>Big Data</h3><p>Combining architectural best practices with Big Data and AI pipelines.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="stack">
-  <div class="wrap">
-    <h2>Tech stack</h2>
-    <div class="groups">
-      <div class="group"><h3>Languages &amp; frameworks</h3><div class="chips">
-        <span class="chip" style="--c:#FFB347"><i></i>Java</span>
-        <span class="chip" style="--c:#6DB33F"><i></i>Spring Boot</span>
-        <span class="chip" style="--c:#4CC9F0"><i></i>Python</span>
-        <span class="chip" style="--c:#FF5C6C"><i></i>Angular</span>
-        <span class="chip" style="--c:#B0A27A"><i></i>Hibernate</span></div></div>
-      <div class="group"><h3>Databases</h3><div class="chips">
-        <span class="chip" style="--c:#FF5C4D"><i></i>Oracle</span>
-        <span class="chip" style="--c:#5FA3D8"><i></i>MySQL</span></div></div>
-      <div class="group"><h3>DevOps &amp; tools</h3><div class="chips">
-        <span class="chip" style="--c:#2496ED"><i></i>Docker</span>
-        <span class="chip" style="--c:#F5C242"><i></i>Jenkins</span>
-        <span class="chip" style="--c:#F05133"><i></i>Git</span>
-        <span class="chip" style="--c:var(--ink)"><i></i>GitHub</span></div></div>
-      <div class="group"><h3>AI-assisted development</h3><div class="chips">
-        <span class="chip" style="--c:#FF9B6B"><i></i>Claude Code</span>
-        <span class="chip" style="--c:#8B7CFF"><i></i>GitHub Copilot</span>
-        <span class="chip" style="--c:#4CC9F0"><i></i>MCP</span></div></div>
-    </div>
-  </div>
-  <div class="marquee" aria-hidden="true"><div class="track" id="m1"></div></div>
-  <div class="marquee rev" aria-hidden="true"><div class="track" id="m2"></div></div>
-</section>
-
-<section class="s" id="certs">
-  <div class="wrap">
-    <h2>Certifications</h2>
-    <div class="certs">
-      <a class="cert feat" href="https://www.credly.com/badges/e4e16883-83c3-4e5e-bddf-422f3bb7538e/linked_in_profile" target="_blank" rel="noopener" style="--c:#FF9B6B"><span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span><small>Anthropic · <span class="pill">Partner badge</span></small><b>Claude Partner Badge — Claude Code</b><span class="tagline">Scoping, deploying, configuring and running Claude Code end-to-end for clients · 8 courses + capstone assessment · Valid until May 2027</span></a>
-      <a class="cert" href="https://verify.skilljar.com/c/rqpo78rz9gee" target="_blank" rel="noopener" style="--c:#FF9B6B"><span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span><small>Anthropic</small><b>Model Context Protocol: Advanced Topics</b></a>
-      <a class="cert" href="https://verify.skilljar.com/c/4j3kgzim5gtk" target="_blank" rel="noopener" style="--c:#FF9B6B"><span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span><small>Anthropic</small><b>Claude Code in Action</b></a>
-      <a class="cert" href="https://verify.skilljar.com/c/wwackuab3hss" target="_blank" rel="noopener" style="--c:#FF9B6B"><span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span><small>Anthropic</small><b>Building with the Claude API</b></a>
-      <a class="cert" href="https://verify.skilljar.com/c/p5c2c3j27cx6" target="_blank" rel="noopener" style="--c:#FF9B6B"><span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span><small>Anthropic</small><b>AI Capabilities and Limitations</b></a>
-      <a class="cert" href="https://verify.skilljar.com/c/43jb8ggdd27y" target="_blank" rel="noopener" style="--c:#FF9B6B"><span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span><small>Anthropic</small><b>AI Fluency for Builders</b></a>
-      <div class="cert" style="--c:var(--cyan)"><span class="lg hib" role="img" aria-label="hiberus"><svg viewBox="0 0 554 412" aria-hidden="true"><use href="#hib"/></svg></span><small>Hiberus</small><b>GitHub Copilot</b></div>
-      <div class="cert" style="--c:#C74634"><span class="lg" data-txt="Oracle" data-img="assets/oracle.png"></span><small>Oracle</small><b>Java SE 17</b></div>
-      <a class="cert" href="https://www.credly.com/badges/6625e827-bda5-474d-b67d-e504c543dab8/linked_in_profile" target="_blank" rel="noopener" style="--c:#1BA0D7"><span class="lg" data-icon="cisco"></span><small>Cisco · Python Institute</small><b>Python Essentials 2</b></a>
-      <a class="cert" href="https://scrummanager.com/website/c/profile/member.php?id=50197" target="_blank" rel="noopener" style="--c:var(--amber)"><span class="lg sm" role="img" aria-label="Scrum Manager"><svg viewBox="0 0 100 60" aria-hidden="true"><use href="#sm"/></svg></span><small>Scrum Manager</small><b>Certified Scrum Product Owner®</b></a>
-      <a class="cert" href="https://scrummanager.com/website/c/profile/member.php?id=50197" target="_blank" rel="noopener" style="--c:var(--amber)"><span class="lg sm" role="img" aria-label="Scrum Manager"><svg viewBox="0 0 100 60" aria-hidden="true"><use href="#sm"/></svg></span><small>Scrum Manager</small><b>Agile Scrum Master</b></a>
-      <div class="cert" style="--c:#4CC9F0"><span class="lg" data-txt="Trinity" data-img="assets/trinity.png"></span><small>Trinity</small><b>English B2</b></div>
-    </div>
-  </div>
-</section>
-
+<!-- the sections below are drawn from content.json (edit them from /admin) -->
 <section class="s contact" id="contact">
   <video class="bgv" id="bgv" muted loop playsinline preload="none" aria-hidden="true"
     data-src="assets/contact-mesh.mp4"></video>
   <div class="wrap">
-    <p class="big" id="big" style="margin-bottom:22px">Let's connect</p>
-    <p>I'm always happy to talk about microservices, AI-assisted development and legacy modernization.</p>
+    <p class="big" id="big" style="margin-bottom:22px"></p>
+    <p id="contactText"></p>
     <div class="btns">
-      <a class="btn primary mag" href="https://www.linkedin.com/in/nestoralmale24" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn primary mag" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn mag" data-email href="#">Email</a>
-      <a class="btn mag" href="https://github.com/nestoralmale24" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn mag" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Néstor Almalé Bayona </footer>
+<footer>© <span id="yr"></span> <span id="owner"></span> </footer>
 
 <script>
-const EMAIL = "nestordic2004@gmail.com";
-
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+/* ====== CONTENT: everything below is drawn from content.json, which /admin edits ====== */
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = v => String(v || 'section').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+/* org logos drawn in code; any other org uses its own image, or its initial */
+const ORGLOGO = {
+  hiberus: '<span class="logo-h hib" role="img" aria-label="hiberus"><svg viewBox="0 0 554 412" aria-hidden="true"><use href="#hib"/></svg></span>',
+  cdfp: '<span class="logo-h cdfp" role="img" aria-label="Campus Digital FP"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#FFC72C" d="M30 14H62L52 48 34 84 22 46Z"/><path fill="#F39C12" d="M62 14 70 12 82 40 70 86 52 48Z"/><path fill="#FFB000" d="M52 48 70 86 34 84Z"/></svg></span>',
+  cesur: '<span class="logo-h cesur" role="img" aria-label="Cesur"><svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="54" text-anchor="middle" textLength="80" lengthAdjust="spacingAndGlyphs" font-family="Montserrat,\'Arial Black\',Arial,sans-serif" font-weight="800" font-size="27" fill="#fff">CESUR</text><text x="50" y="70" text-anchor="middle" textLength="80" lengthAdjust="spacingAndGlyphs" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="9.5" fill="#F7C600">Tu Centro Oficial de FP</text></svg></span>'
+};
+const orgLogo = o => o.image ? `<span class="logo-h" role="img" aria-label="${esc(o.name)}"><img src="${esc(o.image)}" alt=""></span>`
+  : ORGLOGO[o.logo] || `<span class="logo-h" role="img" aria-label="${esc(o.name)}">${esc((o.name || '?').charAt(0))}</span>`;
+/* certificate logos: simple-icons key, text with optional real logo file, or a drawn symbol */
+const CERTLOGO = {
+  anthropic: '<span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span>',
+  cisco: '<span class="lg" data-icon="cisco"></span>',
+  oracle: '<span class="lg" data-txt="Oracle" data-img="assets/oracle.png"></span>',
+  trinity: '<span class="lg" data-txt="Trinity" data-img="assets/trinity.png"></span>',
+  hiberus: '<span class="lg hib" role="img" aria-label="hiberus"><svg viewBox="0 0 554 412" aria-hidden="true"><use href="#hib"/></svg></span>',
+  scrummanager: '<span class="lg sm" role="img" aria-label="Scrum Manager"><svg viewBox="0 0 100 60" aria-hidden="true"><use href="#sm"/></svg></span>'
+};
+const certLogo = c => c.image ? `<span class="lg" data-txt="${esc(c.issuer)}" data-img="${esc(c.image)}"></span>`
+  : CERTLOGO[c.logo] || `<span class="lg" data-txt="${esc(c.issuer || '')}"></span>`;
+const tags = t => (t && t.length) ? `<div class="tags">${t.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : '';
+const head = b => `<div class="wrap">\n    <h2>${esc(b.title)}</h2>`;
+const BLOCKS = {
+  timeline: b => head(b) + (b.orgs || []).map(o => `
+    <div class="org">${orgLogo(o)}<div><h3>${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>` : esc(o.name)}</h3><p>${esc(o.subtitle).replace(/\n/g, '<br>')}</p></div></div>
+    <ol class="tl">${(o.items || []).map(i => `
+      <li${i.current ? ' class="now"' : ''}><span class="pin"></span><div class="tc"><div class="when">${esc(i.when)}</div><h3>${esc(i.title)}</h3>${i.text ? `<p>${esc(i.text)}</p>` : ''}${tags(i.tags)}</div></li>`).join('')}
+    </ol>`).join('') + '\n  </div>',
+  cards: b => head(b) + `\n    <div class="cards">${(b.items || []).map(c => `
+      <article class="card"><span class="ic">${esc(c.icon)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></article>`).join('')}
+    </div>\n  </div>`,
+  stack: b => head(b) + `\n    <div class="groups">${(b.groups || []).map(g => `
+      <div class="group"><h3>${esc(g.title)}</h3><div class="chips">${(g.chips || []).map(c => `
+        <span class="chip" style="--c:${esc(c.color || 'var(--cyan)')}"><i></i>${esc(c.name)}</span>`).join('')}</div></div>`).join('')}
+    </div>\n  </div>
+  <div class="marquee" aria-hidden="true"><div class="track" data-items="${esc(JSON.stringify(b.marquee_top || []))}"></div></div>
+  <div class="marquee rev" aria-hidden="true"><div class="track" data-items="${esc(JSON.stringify(b.marquee_bottom || []))}"></div></div>`,
+  certs: b => head(b) + `\n    <div class="certs">${(b.items || []).map(c => {
+    const tag = c.url ? 'a' : 'div', link = c.url ? ` href="${esc(c.url)}" target="_blank" rel="noopener"` : '';
+    return `
+      <${tag} class="cert${c.featured ? ' feat' : ''}"${link} style="--c:${esc(c.color || 'var(--cyan)')}">${certLogo(c)}<small>${esc(c.issuer)}${c.pill ? ` · <span class="pill">${esc(c.pill)}</span>` : ''}</small><b>${esc(c.title)}</b>${c.tagline ? `<span class="tagline">${esc(c.tagline)}</span>` : ''}</${tag}>`; }).join('')}
+    </div>\n  </div>`,
+  text: b => head(b) + `\n    <div class="about-side free">${(b.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>\n  </div>`
+};
+function render(C){
+  const P = C.profile || {}, A = C.about || {}, K = C.contact || {}, S = (C.sections || []).filter(b => BLOCKS[b._block] && !b.hidden);
+  const certs = S.filter(b => b._block === 'certs').flatMap(b => b.items || []);
+  const auto = { certs: certs.length, anthropic: certs.filter(c => c.logo === 'anthropic').length };
+  $('#avatar').src = P.avatar || 'assets/nestor-avatar.jpg'; $('#avatar').alt = P.name || '';
+  $('#name').setAttribute('aria-label', P.name || ''); $('#role').textContent = P.role || '';
+  $$('[data-link]').forEach(a => a.href = P[a.dataset.link] || '#');
+  $('#aboutTitle').textContent = A.title || 'About me';
+  $('#lit').innerHTML = esc(A.lead).replace(/\*([^*]+)\*/g, '<em class="hot">$1</em>');
+  $('#portraitImg').src = A.portrait || ''; $('#portraitImg').alt = A.portrait_alt || '';
+  $('#aboutSide').innerHTML = (A.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('') +
+    `<div class="stats">${(A.stats || []).map(s => `<div class="stat"><b data-to="${+(auto[s.auto] ?? s.value) || 0}"${s.suffix ? ` data-suf="${esc(s.suffix)}"` : ''}>0</b><small>${esc(s.label)}</small></div>`).join('')}</div>`;
+  const used = new Set(['top', 'about', 'contact']), nav = [`<li><a href="#about">${esc(A.nav || 'About')}</a></li>`];
+  const html = S.map(b => {
+    let id = slug(b.id || b.title); while (used.has(id)) id += '-2'; used.add(id);
+    if (b.nav !== '-') nav.push(`<li><a href="#${id}">${esc(b.nav || b.title)}</a></li>`);
+    return `<section class="s" id="${id}">\n  ${BLOCKS[b._block](b)}\n</section>\n`;
+  }).join('\n');
+  $('#contact').insertAdjacentHTML('beforebegin', html);
+  nav.push(`<li><a href="#contact">${esc(K.nav || 'Contact')}</a></li>`); $('#navlinks').innerHTML = nav.join('');
+  $('#big').textContent = K.title || ''; $('#contactText').textContent = K.text || '';
+  $('#owner').textContent = P.footer || P.name || '';
+}
+fetch('content.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(C => { render(C); boot(C); })
+  .catch(e => { console.error('content.json could not be loaded', e); document.documentElement.classList.remove('nl-on','nl-hold'); const nl = $('#nl'); if (nl) nl.remove(); });
+
+function boot(C){
+const EMAIL = C.profile.email;
 const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
 const lerp = (a,b,t) => a+(b-a)*t;
 
@@ -533,7 +503,7 @@ $('#yr').textContent = new Date().getFullYear();
 /* name letters */
 (() => {
   const h = $('#name'); let i = 0;
-  'Néstor Almalé'.split(' ').forEach((word, wi) => {
+  (C.profile.name || '').split(' ').forEach((word, wi) => {
     const w = document.createElement('span'); w.style.display = 'inline-block'; w.style.whiteSpace = 'nowrap'; w.setAttribute('aria-hidden','true');
     [...word].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); });
     h.appendChild(w); if (wi === 0) { h.appendChild(document.createElement('br')); }
@@ -542,7 +512,7 @@ $('#yr').textContent = new Date().getFullYear();
 
 /* typing */
 (() => {
-  const roles = ['Java & Spring Boot','Python & Generative AI','Monolith → microservices','Big Data & AI workflows'];
+  const roles = C.profile.typed && C.profile.typed.length ? C.profile.typed : [''];
   const el = $('#typed'); if (reduce) { el.textContent = roles[0]; return; }
   let ri = 0, ci = 0, del = false;
   (function tick(){
@@ -724,10 +694,7 @@ function count(el){
 })();
 
 /* marquee */
-const items1 = ['Java','Spring Boot','Python','Angular','Hibernate','Oracle','MySQL'];
-const items2 = ['Docker','Jenkins','Git','GitHub','Claude Code','GitHub Copilot','MCP','Microservices','Generative AI','Big Data'];
-const fill = (id, arr) => { const h = arr.map(s => `<span>${s}</span>`).join(''); $(id).innerHTML = h + h + h + h; };
-fill('#m1', items1.concat(items2.slice(7))); fill('#m2', items2.slice(0,7));
+$$('.track[data-items]').forEach(t => { const h = JSON.parse(t.dataset.items).map(s => `<span>${esc(s)}</span>`).join(''); t.innerHTML = h + h + h + h; });
 
 /* springs: critically damped (ratio 1), carry velocity, interruptible */
 const makeSpring = apply => { const s = {x:0,y:0,vx:0,vy:0,tx:0,ty:0,on:false,t:0};
@@ -789,6 +756,7 @@ $('#theme').addEventListener('click', () => {
   readTheme(); $('meta[name=theme-color]').content = t === 'dark' ? '#0D1B2A' : '#F4F7FB';
 });
 
+}
 </script>
 </body>
 </html>
