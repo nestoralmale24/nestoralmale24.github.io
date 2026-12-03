@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230D1B2A'/><text x='8' y='42' textLength='48' lengthAdjust='spacingAndGlyphs' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='30' font-weight='800' fill='%23E6EEF7'>NA<tspan fill='%23FFB347'>.</tspan></text></svg>">
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<script>(function(d){d.classList.add('nl-on','nl-hold');window.__nlFS=setTimeout(function(){d.classList.remove('nl-on','nl-hold')},9000)})(document.documentElement)</script>
+<script>(function(d){if(/[?&]draft\b/.test(location.search))return;d.classList.add('nl-on','nl-hold');window.__nlFS=setTimeout(function(){d.classList.remove('nl-on','nl-hold')},9000)})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -399,7 +399,7 @@ html.nl-hold h1 .ch,html.nl-hold .ring{animation-play-state:paused}
   </div>
 </section>
 
-<!-- the sections below are drawn from content.json (edit them from /admin) -->
+<!-- the sections below are drawn from content.json -->
 <section class="s contact" id="contact">
   <video class="bgv" id="bgv" muted loop playsinline preload="none" aria-hidden="true"
     data-src="assets/contact-mesh.mp4"></video>
@@ -419,7 +419,7 @@ html.nl-hold h1 .ch,html.nl-hold .ring{animation-play-state:paused}
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
-/* ====== CONTENT: everything below is drawn from content.json, which /admin edits ====== */
+/* ====== CONTENT: everything below is drawn from content.json ====== */
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = v => String(v || 'section').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
 /* org logos drawn in code; any other org uses its own image, or its initial */
@@ -488,7 +488,9 @@ function render(C){
   $('#big').textContent = K.title || ''; $('#contactText').textContent = K.text || '';
   $('#owner').textContent = P.footer || P.name || '';
 }
-fetch('content.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+/* ?draft: render a local draft instead of content.json */
+const DRAFT = /[?&]draft\b/.test(location.search) && (() => { try { return JSON.parse(localStorage.getItem('na-preview')).data; } catch (e) { return null; } })();
+(DRAFT ? Promise.resolve(DRAFT) : fetch('content.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))
   .then(C => { render(C); boot(C); })
   .catch(e => { console.error('content.json could not be loaded', e); document.documentElement.classList.remove('nl-on','nl-hold'); const nl = $('#nl'); if (nl) nl.remove(); });
 
