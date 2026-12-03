@@ -201,6 +201,25 @@ footer{position:relative;z-index:1;padding:30px;text-align:center;color:var(--mu
 .tc{padding:24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);opacity:0;translate:-30px 0;transition:opacity .7s,translate .7s cubic-bezier(.2,.9,.2,1),border-color .4s}
 .tc.in{opacity:1;translate:0 0}.tl li.on .tc{border-color:color-mix(in srgb,var(--cyan) 50%,transparent)}
 .tc h3{font-family:var(--display);font-size:1.3rem;line-height:1.2;margin:0 0 8px}.tc p{color:var(--muted)}
+/* news / blog */
+.news{display:grid;gap:16px;max-width:880px}
+.post{display:grid;grid-template-columns:88px minmax(0,1fr);gap:22px;padding:22px 24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);opacity:0;translate:0 30px;
+  transition:opacity .6s var(--d,0s),translate .6s cubic-bezier(.2,.9,.2,1) var(--d,0s),border-color .3s}
+.post.in{opacity:1;translate:0 0}
+.post:hover{border-color:color-mix(in srgb,var(--c,var(--cyan)) 55%,transparent)}
+.post time{display:grid;align-content:start;justify-items:center;gap:2px;padding:12px 0;border-radius:14px;background:var(--surface2);height:max-content;font-variant-numeric:tabular-nums}
+.post time b{font-family:var(--display);font-size:2rem;line-height:1;color:var(--c,var(--cyan))}
+.post time span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.post .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.post .kind{padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:500;border:1px solid color-mix(in srgb,var(--c,var(--amber)) 60%,transparent);color:var(--ink);background:color-mix(in srgb,var(--c,var(--amber)) 14%,transparent)}
+.post .new{font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.post h3{font-family:var(--display);font-size:1.35rem;line-height:1.2;margin-bottom:6px}
+.post p{color:var(--muted)}
+.post img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-top:14px;border:1px solid var(--line)}
+.post .more{display:inline-block;margin-top:12px;color:var(--c,var(--cyan));font-weight:500}
+.post .more:hover{text-decoration:underline;text-underline-offset:3px}
+.news-more{margin-top:20px}
+@media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}.post time{display:flex;align-items:baseline;gap:8px;padding:6px 12px;width:max-content}.post time b{font-size:1.15rem}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags span{padding:4px 12px;border-radius:99px;font-size:.85rem;border:1px solid var(--line);background:var(--surface2)}
 /* logos */
 .chip svg{width:18px;height:18px;flex:none;fill:var(--c,var(--cyan))}
@@ -242,7 +261,7 @@ html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 @media(prefers-contrast:more){:root{--line:rgba(128,128,128,.65)}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  h1 .ch,.card,.chip,.cert,.tc{opacity:1!important;translate:none!important;scale:1!important;transform:none!important}
+  h1 .ch,.card,.chip,.cert,.post,.tc{opacity:1!important;translate:none!important;scale:1!important;transform:none!important}
   .tiles,#cur{display:none}.ring,.ring::before{animation:none}
   h2 .hw>span,.big .c{translate:none!important;opacity:1!important}
   .lit .w{opacity:1}
@@ -463,6 +482,17 @@ const BLOCKS = {
     return `
       <${tag} class="cert${c.featured ? ' feat' : ''}"${link} style="--c:${esc(c.color || 'var(--cyan)')}">${certLogo(c)}<small>${esc(c.issuer)}${c.pill ? ` · <span class="pill">${esc(c.pill)}</span>` : ''}</small><b>${esc(c.title)}</b>${c.tagline ? `<span class="tagline">${esc(c.tagline)}</span>` : ''}</${tag}>`; }).join('')}
     </div>\n  </div>`,
+  news: b => {
+    const L = document.documentElement.lang || 'en', lim = +b.limit > 0 ? +b.limit : 0;
+    const ps = (b.items || []).filter(p => p.title || p.text).slice().sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')));
+    const post = (p, i) => {
+      const d = /^\d{4}-\d{2}-\d{2}$/.test(p.date || '') ? new Date(p.date + 'T00:00:00') : null, fresh = d && Date.now() - d < 30 * 864e5;
+      const meta = p.tag || fresh ? `<div class="meta">${p.tag ? `<span class="kind">${esc(p.tag)}</span>` : ''}${fresh ? `<span class="new">${esc(b.new_label || 'New')}</span>` : ''}</div>` : '';
+      return `
+      <article class="post"${lim && i >= lim ? ' hidden' : ''}${p.color ? ` style="--c:${esc(p.color)}"` : ''}>${d ? `<time datetime="${esc(p.date)}"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString(L, {month: 'short'}))} ${d.getFullYear()}</span></time>` : '<span></span>'}<div>${meta}<h3>${esc(p.title)}</h3>${p.text ? `<p>${esc(p.text).replace(/\n/g, '<br>')}</p>` : ''}${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.image_alt)}" loading="lazy">` : ''}${p.url ? `<a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.link_label || 'Read more')} →</a>` : ''}</div></article>`;
+    };
+    return head(b) + `\n    <div class="news">${ps.map(post).join('')}</div>${lim && ps.length > lim ? `\n    <button class="btn news-more" type="button" data-more>${esc(b.more_label || 'Show more')}</button>` : ''}\n  </div>`;
+  },
   text: b => head(b) + `\n    <div class="about-side free">${(b.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>\n  </div>`
 };
 function render(C){
@@ -669,13 +699,19 @@ for (let j = 0; j < 8; j++) for (let i = 0; i < 6; i++) {
   tiles.appendChild(t);
 }
 
+/* news: "show more" reveals the older posts */
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-more]'); if (!m) return;
+  $$('.post[hidden]', m.parentElement).forEach(p => p.hidden = false); m.remove();
+});
+
 /* reveal with stagger */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in'); io.unobserve(e.target);
   if (e.target.dataset.to) count(e.target);
 }), {threshold:.25});
-$$('.card,.chip,.cert,h2,.stat b,.portrait,.tc,.big').forEach((el,i,all) => {
+$$('.card,.chip,.cert,.post,h2,.stat b,.portrait,.tc,.big').forEach((el,i,all) => {
   const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
   el.style.setProperty('--d', (sib*0.08) + 's'); io.observe(el);
 });

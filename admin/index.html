@@ -184,6 +184,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .it-t small{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .25s var(--ease);flex:none;margin:0 4px}
 .it.open>.it-head .chev{transform:rotate(45deg)}
+.it-head .announce{min-height:30px;padding:4px 10px;font-size:.78rem;margin-right:2px}
 .it-body{padding:6px 14px 16px 14px;display:grid;gap:14px;border-top:1px solid var(--line)}
 .it-body .it{background:var(--surface)}
 .it.compact{display:flex;align-items:flex-start;gap:4px;padding:6px}
@@ -434,7 +435,7 @@ const F = {
   s: (k, l, o) => ({ k, l, t: 'str', ...o }), x: (k, l, o) => ({ k, l, t: 'text', ...o }), n: (k, l, o) => ({ k, l, t: 'num', ...o }),
   b: (k, l, o) => ({ k, l, t: 'bool', ...o }), sel: (k, l, opts, o) => ({ k, l, t: 'sel', opts, ...o }), img: (k, l, o) => ({ k, l, t: 'img', ...o }),
   c: (k, l, o) => ({ k, l, t: 'color', ...o }), tags: (k, l, o) => ({ k, l, t: 'tags', ...o }), plist: (k, l, o) => ({ k, l, t: 'plist', ...o }),
-  list: (k, l, fields, o) => ({ k, l, t: 'list', fields, ...o })
+  list: (k, l, fields, o) => ({ k, l, t: 'list', fields, ...o }), date: (k, l, o) => ({ k, l, t: 'date', ...o })
 };
 const ORG_LOGOS = [['', 'Inicial del nombre'], ['hiberus', 'Hiberus'], ['cdfp', 'Campus Digital FP'], ['cesur', 'Cesur']];
 const CERT_LOGOS = [['', 'Nombre del emisor en texto'], ['anthropic', 'Anthropic'], ['cisco', 'Cisco'], ['oracle', 'Oracle'], ['trinity', 'Trinity'], ['hiberus', 'Hiberus'], ['scrummanager', 'Scrum Manager']];
@@ -495,11 +496,40 @@ const BLOCKS = {
       { row: [F.b('featured', 'Destacada (tarjeta grande)'), F.s('pill', 'Etiqueta destacada', { ph: 'Partner badge' })] },
       F.x('tagline', 'Descripción corta', { rows: 2 })
     ], { sum: c => c.title, sub: c => [c.issuer, c.featured && '★ destacada'].filter(Boolean).join(' · '), add: 'Añadir certificación',
-      blank: () => ({ title: '', issuer: '', logo: '', image: '', color: '#4CC9F0', url: '', featured: false, pill: '', tagline: '' }) })] },
+      blank: () => ({ title: '', issuer: '', logo: '', image: '', color: '#4CC9F0', url: '', featured: false, pill: '', tagline: '' }),
+      extra: c => h('button', { class: 'btn ghost sm announce', type: 'button', title: 'Crea una publicación en tu sección de noticias', onclick: () => announceCert(c) }, 'Anunciar') })] },
+  news: { label: 'Noticias / blog', icon: '✎', desc: 'Publicaciones con fecha: una certificación nueva, un proyecto, una charla… En la web salen ordenadas de la más reciente a la más antigua.',
+    blank: () => ({ limit: 5, more_label: 'Show more', items: [] }), sub: b => `${(b.items || []).length} publicaciones`,
+    fields: [
+      { row: [F.n('limit', 'Publicaciones visibles al principio', { hint: 'El resto aparece al pulsar el botón. 0 = todas.' }), F.s('more_label', 'Texto del botón', { ph: 'Show more' })] },
+      F.list('items', 'Publicaciones', [
+        { row: [F.s('title', 'Título', { req: true }), F.date('date', 'Fecha')] },
+        { row: [F.s('tag', 'Etiqueta', { ph: 'Certification, Project, Talk…' }), F.c('color', 'Color de la etiqueta', { ph: 'vacío = ámbar' })] },
+        F.x('text', 'Texto', { hint: 'Los saltos de línea se respetan.' }),
+        F.img('image', 'Imagen (opcional)'), F.s('image_alt', 'Descripción de la imagen'),
+        { row: [F.s('url', 'Enlace (opcional)', { type: 'url' }), F.s('link_label', 'Texto del enlace', { ph: 'Read more' })] }
+      ], { sum: p => p.title, sub: p => [fmtDate(p.date), p.tag].filter(Boolean).join(' · '), add: 'Nueva publicación', addFirst: true,
+        blank: () => ({ date: today(), title: '', tag: '', color: '', text: '', image: '', image_alt: '', url: '', link_label: '' }) })
+    ] },
   text: { label: 'Texto libre', icon: '¶', desc: 'Una sección sencilla con párrafos de texto.',
     blank: () => ({ paragraphs: [''] }), sub: b => `${(b.paragraphs || []).length} párrafos`,
     fields: [F.plist('paragraphs', 'Párrafos', { add: 'Añadir párrafo' })] }
 };
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmtDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? new Date(v + 'T00:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+/* certification -> news post in one click (creates the News section if there is none) */
+function announceCert(c) {
+  if (!c.title) return toast('▲ Ponle título a la certificación primero.');
+  let i = data.sections.findIndex(b => b._block === 'news'), created = false;
+  if (i < 0) { data.sections.push({ _block: 'news', id: 'news', title: 'News', nav: 'News', ...BLOCKS.news.blank() }); i = data.sections.length - 1; created = true; }
+  const n = data.sections[i]; if (!Array.isArray(n.items)) n.items = [];
+  const title = `New certification: ${c.title}`;
+  if (n.items.some(p => p.title === title)) return toast(`Ya hay una publicación «${title}».`, { actions: [{ label: 'Ver', fn: () => select(i) }] });
+  const post = { date: today(), title, tag: 'Certification', color: c.color || '', text: c.tagline || (c.issuer ? `Issued by ${c.issuer}.` : ''), image: '', image_alt: '', url: c.url || '', link_label: c.url ? 'View credential' : '' };
+  n.items.unshift(post); OPEN.add(post); touch(true); renderSide();
+  toast(`✔ Publicación creada en «${n.title}»${created ? ' (sección nueva, al final)' : ''}.`, { actions: [{ label: 'Ver', fn: () => select(i) }] });
+}
 
 /* ================= GitHub API ================= */
 async function gh(path, opt = {}) {
@@ -735,6 +765,9 @@ function field(obj, d, onch) {
     case 'num': {
       wrap.append(lab(), h('input', { id, type: 'number', inputmode: 'decimal', value: obj[d.k] ?? 0, oninput: e => set(e.target.value === '' ? 0 : +e.target.value) }), hint); break;
     }
+    case 'date': {
+      wrap.append(lab(), h('input', { id, type: 'date', value: obj[d.k] ?? '', oninput: e => set(e.target.value) }), hint); break;
+    }
     case 'bool': {
       const cb = h('input', { type: 'checkbox', id, oninput: e => set(e.target.checked) }); cb.checked = !!obj[d.k];
       wrap.append(h('span', { class: 'lbl', 'aria-hidden': 'true' }, ' '), h('label', { class: 'chk', for: id }, cb, d.l), hint); break;
@@ -748,7 +781,7 @@ function field(obj, d, onch) {
       const v0 = obj[d.k] || '';
       const isHex = v => /^#[0-9a-f]{6}$/i.test(v);
       const pick = h('input', { type: 'color', 'aria-label': d.l + ' (selector)', value: isHex(v0) ? v0 : '#4cc9f0', oninput: e => { txt.value = e.target.value.toUpperCase(); set(txt.value); } });
-      const txt = h('input', { type: 'text', id, value: v0, spellcheck: 'false', placeholder: '#4CC9F0', oninput: e => { if (isHex(e.target.value)) pick.value = e.target.value; set(e.target.value); } });
+      const txt = h('input', { type: 'text', id, value: v0, spellcheck: 'false', placeholder: d.ph || '#4CC9F0', oninput: e => { if (isHex(e.target.value)) pick.value = e.target.value; set(e.target.value); } });
       wrap.append(lab(), h('div', { class: 'color' }, pick, txt), hint); break;
     }
     case 'img': wrap.append(lab(), imgField(obj, d, id, onch), hint, msg); break;
@@ -842,6 +875,7 @@ function listField(obj, d, onch) {
       h('div', { class: 'it-head' }, gripBtn(i, arr.length, move),
         h('button', { class: 'it-toggle', type: 'button', 'aria-expanded': String(open), onclick: () => { open ? OPEN.delete(it) : OPEN.add(it); draw(); box.children[i]?.querySelector('.it-toggle')?.focus(); } },
           h('span', { class: 'chev' }), h('span', { class: 'it-t' }, b, sub)),
+        d.extra && d.extra(it),
         h('button', { class: 'ib', type: 'button', title: 'Duplicar', 'aria-label': 'Duplicar ' + (s || 'elemento'), onclick: () => { const c = structuredClone(it); arr.splice(i + 1, 0, c); OPEN.add(c); draw(); onch(true); } }, icon('dup')),
         delBtn(i)),
       open && h('div', { class: 'it-body' }, form(it, d.fields, refresh)));
@@ -849,7 +883,7 @@ function listField(obj, d, onch) {
   const draw = () => { count.textContent = arr.length; box.replaceChildren(...arr.map(card)); if (!arr.length) box.append(h('p', { class: 'empty-list' }, 'Todavía no hay ninguno.')); };
   sortable(box, move); draw();
   return h('div', { class: 'list' }, h('div', { class: 'list-head' }, h('span', { class: 'lbl' }, d.l), count), box,
-    h('button', { class: 'btn ghost sm add', type: 'button', onclick: () => { const n = d.blank(); arr.push(n); OPEN.add(n); draw(); onch(true); const last = box.lastChild; last?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); last?.querySelector('input,textarea')?.focus(); } }, '+ ' + d.add));
+    h('button', { class: 'btn ghost sm add', type: 'button', onclick: () => { const n = d.blank(); d.addFirst ? arr.unshift(n) : arr.push(n); OPEN.add(n); draw(); onch(true); const last = d.addFirst ? box.firstChild : box.lastChild; last?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); last?.querySelector('input,textarea')?.focus(); } }, '+ ' + d.add));
 }
 
 /* ================= add section ================= */
@@ -887,7 +921,7 @@ async function save() {
         res = await putFile(FILE, b64enc(text), msg, (await getFile(FILE)).sha);
       }
       sha = res.content.sha; base = now; store.del(DRAFT);
-      watchDeploy(res.commit.sha);
+      watchDeploy(res.commit.sha, now);
     } else {
       await saveLocal(text); base = now; store.del(DRAFT);
       toast('✔ Guardado en tu content.json local. Haz commit y push cuando quieras publicarlo.', { ms: 6000 });
@@ -905,37 +939,42 @@ async function saveLocal(text) {
 }
 
 /* deploy watcher: follows the Pages workflow run for the commit we just made */
-let depTimer;
+let depTimer, depGen = 0;
 function deployUI(t, s, state) {
+  clearTimeout(deployUI.hide);
   $('#deploy').hidden = false; $('#depT').textContent = t; $('#depS').replaceChildren(...[].concat(s));
   $('#depBar').className = 'bar' + (state ? ' ' + state : '');
+  if (state === 'done') deployUI.hide = setTimeout(() => { $('#deploy').hidden = true; }, 12000);
 }
-function watchDeploy(commit) {
+/* Published = the live site already serves the content.json we just saved. That is the only signal that
+   matters, and it works without Actions permission. Actions is only read to spot a failed Pages build. */
+function watchDeploy(commit, want) {
   clearTimeout(depTimer);
-  const t0 = Date.now(), site = `https://${auth.repo.split('/')[0]}.github.io/`;
-  const viewLink = () => h('a', { href: site, target: '_blank', rel: 'noopener' }, 'Ver la web →');
-  deployUI('✔ Guardado. Publicando…', 'La web se actualiza en 1–2 minutos.');
+  const gen = ++depGen, t0 = Date.now(), site = `https://${auth.repo.split('/')[0]}.github.io/`;
+  const viewLink = () => h('a', { href: site + '?v=' + Date.now(), target: '_blank', rel: 'noopener' }, 'Ver la web →');
+  deployUI('✔ Guardado. Publicando…', 'Suele tardar menos de un minuto.');
   const tick = async () => {
+    if (gen !== depGen) return;                     // a newer save took over
     const secs = Math.round((Date.now() - t0) / 1000);
-    if (secs > 420) return deployUI('▲ No he podido confirmar la publicación', ['Mira la pestaña Actions del repositorio.'], 'fail');
     try {
-      const r = await gh(`/repos/${auth.repo}/actions/runs?head_sha=${commit}&per_page=5`);
-      const run = r.workflow_runs?.[0];
-      if (run && run.status === 'completed') {
-        return run.conclusion === 'success'
-          ? deployUI('✔ Publicado', ['Ya se ve en la web. ', viewLink()], 'done')
-          : deployUI('✖ La publicación ha fallado', [h('a', { href: run.html_url, target: '_blank', rel: 'noopener' }, 'Ver el error en GitHub →')], 'fail');
-      }
-      deployUI('✔ Guardado. Publicando…', run ? `GitHub está construyendo la web… ${secs}s` : `Esperando a GitHub… ${secs}s`);
-    } catch (e) {
-      if (e.status === 403 || e.status === 404) {   // token without Actions permission: fall back to a timer
-        depTimer = setTimeout(() => deployUI('✔ Guardado', ['Ya debería verse en la web. ', viewLink()], 'done'), Math.max(0, 100000 - (Date.now() - t0)));
+      const r = await fetch(site + FILE + '?v=' + Date.now(), { cache: 'no-store' });
+      if (r.ok && JSON.stringify(await r.json()) === want) {
+        if (gen === depGen) { deployUI('✔ Publicado', ['Ya se ve en la web. ', viewLink()], 'done'); pvReload(false); }
         return;
       }
-    }
-    depTimer = setTimeout(tick, 5000);
+    } catch (e) {}
+    try {
+      const r = await gh(`/repos/${auth.repo}/actions/runs?head_sha=${commit}&per_page=10`);
+      const run = (r.workflow_runs || []).find(x => x.event === 'dynamic' || /pages build and deployment/i.test(x.name));
+      if (gen === depGen && run && run.status === 'completed' && run.conclusion === 'failure')
+        return deployUI('✖ La publicación ha fallado', [h('a', { href: run.html_url, target: '_blank', rel: 'noopener' }, 'Ver el error en GitHub →')], 'fail');
+    } catch (e) {}
+    if (gen !== depGen) return;
+    if (secs > 300) return deployUI('▲ Está tardando más de lo normal', ['Tus cambios están guardados. ', viewLink()], 'fail');
+    deployUI('✔ Guardado. Publicando…', `GitHub está publicando la web… ${secs}s`);
+    depTimer = setTimeout(tick, 4000);
   };
-  depTimer = setTimeout(tick, 4000);
+  depTimer = setTimeout(tick, 3000);
 }
 $('#depX').addEventListener('click', () => { $('#deploy').hidden = true; });
 
