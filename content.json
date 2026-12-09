@@ -457,6 +457,17 @@
           "featured": false,
           "pill": "",
           "tagline": ""
+        },
+        {
+          "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
+          "issuer": "Oracle",
+          "logo": "oracle",
+          "image": "",
+          "color": "#F04C4C",
+          "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3F7E90AE869868086A9A6F17AC45DCC25C41C15FE18BBFBA3804ACEA443DB222",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
         }
       ]
     }
