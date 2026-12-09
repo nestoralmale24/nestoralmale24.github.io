@@ -286,6 +286,17 @@
       "more_label": "Show more",
       "items": [
         {
+          "date": "2026-12-09",
+          "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
+          "tag": "Certification",
+          "color": "#F04C4C",
+          "text": "✅ Oracle AI Agent Studio Foundation by Oracle— Completed\nAnother baby step in to the world of agentic AI",
+          "image": "",
+          "image_alt": "",
+          "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3F7E90AE869868086A9A6F17AC45DCC25C41C15FE18BBFBA3804ACEA443DB222",
+          "link_label": ""
+        },
+        {
           "date": "2026-11-28",
           "title": "PodaAI",
           "tag": "Project",
