@@ -338,6 +338,17 @@
           "tagline": "Scoping, deploying, configuring and running Claude Code end-to-end for clients · 8 courses + capstone assessment · Valid until May 2027"
         },
         {
+          "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
+          "issuer": "Oracle",
+          "logo": "oracle",
+          "image": "",
+          "color": "#F04C4C",
+          "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3F7E90AE869868086A9A6F17AC45DCC25C41C15FE18BBFBA3804ACEA443DB222",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
           "title": "Python Essentials 2",
           "issuer": "Cisco · Python Institute",
           "logo": "cisco",
@@ -454,17 +465,6 @@
           "image": "",
           "color": "#4CC9F0",
           "url": "",
-          "featured": false,
-          "pill": "",
-          "tagline": ""
-        },
-        {
-          "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
-          "issuer": "Oracle",
-          "logo": "oracle",
-          "image": "",
-          "color": "#F04C4C",
-          "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3F7E90AE869868086A9A6F17AC45DCC25C41C15FE18BBFBA3804ACEA443DB222",
           "featured": false,
           "pill": "",
           "tagline": ""
