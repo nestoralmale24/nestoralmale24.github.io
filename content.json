@@ -4,9 +4,11 @@
     "role": "AI-Solutions Software Developer",
     "typed": [
       "Java & Spring Boot",
-      "Python & Generative AI",
       "Monolith → microservices",
-      "Big Data & AI workflows"
+      "LLM-powered migrations",
+      "MCP servers & AI agents",
+      "Python · FastAPI · Node.js",
+      "CI/CD pipelines on AWS"
     ],
     "avatar": "/assets/nestor-avatar.jpg",
     "email": "nestordic2004@gmail.com",
