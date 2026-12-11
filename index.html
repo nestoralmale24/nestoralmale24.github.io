@@ -572,7 +572,7 @@ $$('[data-ui-aria]').forEach(e => e.setAttribute('aria-label', UI[e.dataset.uiAr
 $$('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.addEventListener('click', () => {
   if (b.dataset.lang === LANG) return;
   try { localStorage.setItem('lang', b.dataset.lang); sessionStorage.setItem('na-skip-intro', '1'); sessionStorage.setItem('na-scroll', scrollY); } catch (e) {}
-  const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.pathname + u.search + u.hash);
+  const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); location.reload();
 }); });
 (DRAFT ? Promise.resolve(DRAFT) : (LANG === 'es' ? getJSON('content.es.json').catch(() => getJSON('content.json')) : getJSON('content.json')))
   .then(C => { render(C); boot(C); let y = null; try { y = sessionStorage.getItem('na-scroll'); sessionStorage.removeItem('na-scroll'); } catch (e) {} if (y) requestAnimationFrame(() => scrollTo({ top: +y, behavior: 'instant' })); })
