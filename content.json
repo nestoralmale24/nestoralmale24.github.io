@@ -17,14 +17,14 @@
   "about": {
     "title": "About me",
     "nav": "About",
-    "lead": "Software developer with 2+ years of experience in *Java* and *Spring Boot*, now focusing my career on *architecture*, *Python*, *Big Data* and *AI*.",
+    "lead": "Software developer with 2+ years of experience in *Java* and *Spring Boot*, now specializing in *AI engineering*, *agent architectures* and *cloud-native backends*.",
     "portrait": "/assets/nestor-claude-figure.webp",
     "portrait_alt": "Néstor Almalé as a Claude Code edition action figure",
     "paragraphs": [
-      "At Hiberus I use Python scripts and AI-powered workflows to streamline and automate the migration of monoliths to modern, scalable Java microservices architectures.",
-      "My focus: applying Python and AI tools to intelligent code refactoring and unit-test automation, combining architectural best practices with Big Data and AI workflows.",
-      "🚀 Accelerating legacy-system migrations with Generative AI: code refactoring, business-logic modernization and automated unit testing.",
-      "🧩 Now also designing skills and agent architectures for AI-driven development projects."
+      "At Hiberus I work on enterprise and international projects where we use generative AI to migrate legacy monoliths to modern, scalable Java microservices.",
+      "I build pipelines that orchestrate LLMs from OpenAI, Anthropic and Google Gemini to analyze legacy code, modernize business logic and generate unit tests automatically, making each migration faster and less risky.",
+      "🚀 Beyond the JVM, I develop services and tooling in Python with FastAPI and in TypeScript with Node.js, and deploy them to AWS through CI/CD pipelines.",
+      "🧩 Now also designing MCP servers and agent skills that bring AI directly into the development workflow."
     ],
     "stats": [
       {
