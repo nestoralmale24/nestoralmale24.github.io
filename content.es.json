@@ -1,0 +1,511 @@
+{
+  "profile": {
+    "name": "Néstor Almalé",
+    "role": "Desarrollador de Soluciones de IA",
+    "typed": [
+      "Java y Spring Boot",
+      "Monolito → microservicios",
+      "Migraciones con LLMs",
+      "Servidores MCP y agentes de IA",
+      "Python · FastAPI · Node.js",
+      "Pipelines CI/CD en AWS"
+    ],
+    "avatar": "/assets/nestor-avatar.jpg",
+    "email": "nestordic2004@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/nestoralmale24",
+    "github": "https://github.com/nestoralmale24",
+    "footer": "Néstor Almalé Bayona"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "nav": "Sobre mí",
+    "lead": "Desarrollador de software con más de 2 años de experiencia en *Java* y *Spring Boot*, especializado ahora en *ingeniería de IA*, *arquitecturas de agentes* y *backends cloud-native*.",
+    "portrait": "/assets/nestor-claude-figure.webp",
+    "portrait_alt": "Néstor Almalé como figura de acción edición Claude Code",
+    "paragraphs": [
+      "En Hiberus trabajo en proyectos empresariales e internacionales en los que usamos IA generativa para migrar monolitos heredados a microservicios Java modernos y escalables.",
+      "Construyo pipelines que orquestan LLMs de OpenAI, Anthropic y Google Gemini para analizar código heredado, modernizar la lógica de negocio y generar tests unitarios de forma automática, haciendo cada migración más rápida y con menos riesgo.",
+      "🚀 Más allá de la JVM, desarrollo servicios y herramientas en Python con FastAPI y en TypeScript con Node.js, y los despliego en AWS mediante pipelines de CI/CD.",
+      "🧩 Ahora también diseño servidores MCP y skills de agentes que llevan la IA directamente al flujo de desarrollo."
+    ],
+    "stats": [
+      {
+        "value": 2,
+        "suffix": "+",
+        "label": "años de experiencia",
+        "auto": "none"
+      },
+      {
+        "value": 0,
+        "suffix": "",
+        "label": "certificaciones",
+        "auto": "certs"
+      },
+      {
+        "value": 0,
+        "suffix": "",
+        "label": "de Anthropic",
+        "auto": "anthropic"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "_block": "timeline",
+      "id": "experience",
+      "title": "Experiencia",
+      "nav": "Experiencia",
+      "orgs": [
+        {
+          "name": "Hiberus",
+          "url": "https://www.linkedin.com/company/2457666/",
+          "logo": "hiberus",
+          "image": "",
+          "subtitle": "Jornada completa · 2 años 10 meses\nZaragoza, Aragón, España · Híbrido",
+          "items": [
+            {
+              "when": "jun. 2026 – actualidad · 7 meses",
+              "title": "Desarrollador de Software | Microservicios | Desarrollo asistido por IA",
+              "text": "Aceleración de migraciones de sistemas heredados con IA generativa para refactorización de código, modernización de la lógica de negocio y automatización de tests unitarios.",
+              "tags": [
+                "Inteligencia artificial",
+                "Microservicios"
+              ],
+              "current": true
+            },
+            {
+              "when": "mar. 2024 – jun. 2026 · 2 años 4 meses",
+              "title": "Desarrollador Full Stack en el Sector Público",
+              "text": "Participación en el desarrollo de diversas tareas en distintos proyectos a lo largo de todo su ciclo de vida: desde la toma de requisitos y el diseño de la arquitectura hasta la implementación de la lógica de negocio, la integración de APIs y el despliegue en producción con Java, Spring Boot y Angular.",
+              "tags": [
+                "Angular CLI",
+                "Java",
+                "Spring Boot",
+                "Angular"
+              ],
+              "current": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_block": "timeline",
+      "id": "education",
+      "title": "Formación",
+      "nav": "Formación",
+      "orgs": [
+        {
+          "name": "Campus Digital FP",
+          "url": "",
+          "logo": "cdfp",
+          "image": "",
+          "subtitle": "Cursando actualmente",
+          "items": [
+            {
+              "when": "oct. 2026 – actualidad",
+              "title": "Curso de Especialización en Inteligencia Artificial y Big Data",
+              "text": "",
+              "tags": [
+                "Inteligencia artificial",
+                "Big Data"
+              ],
+              "current": true
+            }
+          ]
+        },
+        {
+          "name": "Cesur",
+          "url": "",
+          "logo": "cesur",
+          "image": "",
+          "subtitle": "Finalizado",
+          "items": [
+            {
+              "when": "sep. 2022 – jun. 2024",
+              "title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
+              "text": "Programación informática",
+              "tags": [
+                "Desarrollo multiplataforma",
+                "Programación"
+              ],
+              "current": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_block": "cards",
+      "id": "what",
+      "title": "Qué hago",
+      "nav": "Qué hago",
+      "items": [
+        {
+          "icon": "🏗️",
+          "title": "Arquitectura",
+          "text": "Migración de monolitos heredados a microservicios escalables con Java / Spring Boot."
+        },
+        {
+          "icon": "🤖",
+          "title": "Migraciones con LLMs",
+          "text": "Pipelines que orquestan OpenAI, Anthropic y Gemini para refactorizar código y modernizar la lógica de negocio."
+        },
+        {
+          "icon": "🧩",
+          "title": "Agentes y MCP",
+          "text": "Servidores MCP, skills reutilizables para agentes, prompt engineering y flujos multiagente."
+        },
+        {
+          "icon": "⚡",
+          "title": "Backend y APIs",
+          "text": "Servicios y herramientas en Python (FastAPI) y TypeScript / Node.js."
+        },
+        {
+          "icon": "☁️",
+          "title": "Cloud y CI/CD",
+          "text": "Pipelines automatizados de build, test y despliegue en AWS."
+        },
+        {
+          "icon": "🧪",
+          "title": "Testing",
+          "text": "Tests unitarios generados con IA e integrados en el pipeline de entrega."
+        },
+        {
+          "icon": "📊",
+          "title": "Big Data",
+          "text": "Pipelines de datos en Python y flujos Big Data aplicados a proyectos de IA."
+        }
+      ]
+    },
+    {
+      "_block": "stack",
+      "id": "stack",
+      "title": "Tecnologías",
+      "nav": "Stack",
+      "groups": [
+        {
+          "title": "Lenguajes y frameworks",
+          "chips": [
+            {
+              "name": "Java",
+              "color": "#FFB347"
+            },
+            {
+              "name": "Spring Boot",
+              "color": "#6DB33F"
+            },
+            {
+              "name": "Python",
+              "color": "#4CC9F0"
+            },
+            {
+              "name": "Angular",
+              "color": "#FF5C6C"
+            },
+            {
+              "name": "Hibernate",
+              "color": "#B0A27A"
+            },
+            {
+              "name": "Node",
+              "color": "#4CC9F0"
+            },
+            {
+              "name": "TypeScript",
+              "color": "#4CC9F0"
+            }
+          ]
+        },
+        {
+          "title": "Bases de datos",
+          "chips": [
+            {
+              "name": "Oracle",
+              "color": "#FF5C4D"
+            },
+            {
+              "name": "MySQL",
+              "color": "#5FA3D8"
+            }
+          ]
+        },
+        {
+          "title": "DevOps y herramientas",
+          "chips": [
+            {
+              "name": "Docker",
+              "color": "#2496ED"
+            },
+            {
+              "name": "Jenkins",
+              "color": "#F5C242"
+            },
+            {
+              "name": "Git",
+              "color": "#F05133"
+            },
+            {
+              "name": "GitHub",
+              "color": "var(--ink)"
+            },
+            {
+              "name": "AWS",
+              "color": "#DA8A2F"
+            }
+          ]
+        },
+        {
+          "title": "Desarrollo asistido por IA",
+          "chips": [
+            {
+              "name": "Anthropic",
+              "color": "#FF9B6B"
+            },
+            {
+              "name": "GitHub Copilot",
+              "color": "#8B7CFF"
+            },
+            {
+              "name": "MCP",
+              "color": "#4CC9F0"
+            },
+            {
+              "name": "OpenAI",
+              "color": "#9AA4A7"
+            },
+            {
+              "name": "Gemini",
+              "color": "#574CF0"
+            }
+          ]
+        }
+      ],
+      "marquee_top": [
+        "Java",
+        "Spring Boot",
+        "Python",
+        "Angular",
+        "Hibernate",
+        "Oracle",
+        "MySQL",
+        "Microservicios",
+        "IA generativa",
+        "Big Data",
+        "OpenAI"
+      ],
+      "marquee_bottom": [
+        "Docker",
+        "Jenkins",
+        "Git",
+        "GitHub",
+        "Claude Code",
+        "GitHub Copilot",
+        "MCP",
+        "AWS",
+        "TypeScript",
+        "Node"
+      ]
+    },
+    {
+      "_block": "news",
+      "id": "blog",
+      "title": "Blog",
+      "nav": "",
+      "limit": 5,
+      "more_label": "Ver más",
+      "items": [
+        {
+          "date": "2026-12-09",
+          "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
+          "tag": "Certificación",
+          "color": "#F04C4C",
+          "text": "✅ Oracle AI Agent Studio Foundation de Oracle — Completado\nOtro pequeño paso en el mundo de la IA agéntica",
+          "image": "",
+          "image_alt": "",
+          "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3F7E90AE869868086A9A6F17AC45DCC25C41C15FE18BBFBA3804ACEA443DB222",
+          "link_label": ""
+        },
+        {
+          "date": "2026-11-28",
+          "title": "PodaAI",
+          "tag": "Proyecto",
+          "color": "#78F04C",
+          "text": "Acabo de lanzar mi nueva app.\n\n¡Échale un vistazo!",
+          "image": "",
+          "image_alt": "",
+          "url": "https://nestoralmale24.github.io/PodaAI/",
+          "link_label": ""
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Python Essentials 2 ",
+          "tag": "Certificación",
+          "color": "",
+          "text": "¡Me alegra compartir que he obtenido una nueva certificación: Python Essentials 2 de Cisco!\n\nEn un momento en el que todo parece girar solo en torno a la IA, los agentes y los frameworks, siempre viene bien volver a los fundamentos y repasar el lenguaje «en crudo».\nEntender de verdad lo que pasa por debajo sigue siendo clave para escribir mejor código y depurar con eficacia cuando las cosas se complican.\n\nA seguir. 💻🐍🔜",
+          "image": "",
+          "image_alt": "",
+          "url": "https://www.credly.com/badges/6625e827-bda5-474d-b67d-e504c543dab8/linked_in_profile",
+          "link_label": ""
+        }
+      ],
+      "new_label": "Nuevo"
+    },
+    {
+      "_block": "certs",
+      "id": "certs",
+      "title": "Certificaciones",
+      "nav": "Certificaciones",
+      "items": [
+        {
+          "title": "Claude Partner Badge — Claude Code",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://www.credly.com/badges/e4e16883-83c3-4e5e-bddf-422f3bb7538e/linked_in_profile",
+          "featured": true,
+          "pill": "Insignia de partner",
+          "tagline": "Definición, despliegue, configuración y uso de Claude Code de principio a fin para clientes · 8 cursos + evaluación final · Válida hasta mayo de 2027"
+        },
+        {
+          "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
+          "issuer": "Oracle",
+          "logo": "oracle",
+          "image": "",
+          "color": "#C74634",
+          "url": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3F7E90AE869868086A9A6F17AC45DCC25C41C15FE18BBFBA3804ACEA443DB222",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Python Essentials 2",
+          "issuer": "Cisco · Python Institute",
+          "logo": "cisco",
+          "image": "",
+          "color": "#1BA0D7",
+          "url": "https://www.credly.com/badges/6625e827-bda5-474d-b67d-e504c543dab8/linked_in_profile",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Model Context Protocol: Advanced Topics",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/rqpo78rz9gee",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Claude Code in Action",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/4j3kgzim5gtk",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Building with the Claude API",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/wwackuab3hss",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "AI Capabilities and Limitations",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/p5c2c3j27cx6",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "AI Fluency for Builders",
+          "issuer": "Anthropic",
+          "logo": "anthropic",
+          "image": "",
+          "color": "#FF9B6B",
+          "url": "https://verify.skilljar.com/c/43jb8ggdd27y",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "GitHub Copilot",
+          "issuer": "Hiberus",
+          "logo": "hiberus",
+          "image": "",
+          "color": "var(--cyan)",
+          "url": "",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Java SE 17",
+          "issuer": "Oracle",
+          "logo": "oracle",
+          "image": "",
+          "color": "#C74634",
+          "url": "",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Certified Scrum Product Owner®",
+          "issuer": "Scrum Manager",
+          "logo": "scrummanager",
+          "image": "",
+          "color": "var(--amber)",
+          "url": "https://scrummanager.com/website/c/profile/member.php?id=50197",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Agile Scrum Master",
+          "issuer": "Scrum Manager",
+          "logo": "scrummanager",
+          "image": "",
+          "color": "var(--amber)",
+          "url": "https://scrummanager.com/website/c/profile/member.php?id=50197",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Inglés B2",
+          "issuer": "Trinity",
+          "logo": "trinity",
+          "image": "",
+          "color": "#4CC9F0",
+          "url": "",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Hablemos",
+    "nav": "Contacto",
+    "text": "Siempre me apetece hablar de microservicios, desarrollo asistido por IA y modernización de sistemas heredados."
+  }
+}
