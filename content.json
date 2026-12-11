@@ -199,6 +199,14 @@
             {
               "name": "Hibernate",
               "color": "#B0A27A"
+            },
+            {
+              "name": "Node",
+              "color": "#4CC9F0"
+            },
+            {
+              "name": "TypeScript",
+              "color": "#4CC9F0"
             }
           ]
         },
@@ -233,6 +241,10 @@
             {
               "name": "GitHub",
               "color": "var(--ink)"
+            },
+            {
+              "name": "AWS",
+              "color": "#DA8A2F"
             }
           ]
         },
@@ -240,7 +252,7 @@
           "title": "AI-assisted development",
           "chips": [
             {
-              "name": "Claude Code",
+              "name": "Anthropic",
               "color": "#FF9B6B"
             },
             {
@@ -250,6 +262,14 @@
             {
               "name": "MCP",
               "color": "#4CC9F0"
+            },
+            {
+              "name": "OpenAI",
+              "color": "#9AA4A7"
+            },
+            {
+              "name": "Gemini",
+              "color": "#574CF0"
             }
           ]
         }
@@ -264,7 +284,8 @@
         "MySQL",
         "Microservices",
         "Generative AI",
-        "Big Data"
+        "Big Data",
+        "OpenAI"
       ],
       "marquee_bottom": [
         "Docker",
@@ -274,7 +295,9 @@
         "Claude Code",
         "GitHub Copilot",
         "MCP",
-        "AWS"
+        "AWS",
+        "TypeScript",
+        "Node"
       ]
     },
     {
