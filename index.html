@@ -234,6 +234,7 @@ footer{position:relative;z-index:1;padding:30px;text-align:center;color:var(--mu
 .btn:active,.tg:active{transform:scale(.96)!important;transition-duration:.1s}
 .when,.cert small,.stat small,.tags span{letter-spacing:.01em}
 .lg.img{background:#fff;min-width:56px;height:56px;padding:6px}.lg.img img{max-height:100%;max-width:100%;object-fit:contain}
+.lg.ora.img{width:112px;height:48px;padding:0 14px;background:color-mix(in srgb,#C74634 16%,transparent)}.lg.ora.img img{width:100%;height:auto}
 /* heading words rise from a mask */
 h2 .hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.16em;margin-bottom:-.16em}
 h2 .hw>span{display:inline-block;translate:0 110%;transition:translate .9s cubic-bezier(.2,.9,.2,1) calc(var(--i)*90ms)}
@@ -453,7 +454,7 @@ const orgLogo = o => o.image ? `<span class="logo-h" role="img" aria-label="${es
 const CERTLOGO = {
   anthropic: '<span class="lg" data-icon="anthropic" data-img="assets/anthropic.png"></span>',
   cisco: '<span class="lg" data-icon="cisco"></span>',
-  oracle: '<span class="lg" data-txt="Oracle" data-img="assets/oracle.png"></span>',
+  oracle: '<span class="lg ora" data-txt="Oracle" data-img="assets/oracle.png"></span>',
   trinity: '<span class="lg" data-txt="Trinity" data-img="assets/trinity.png"></span>',
   hiberus: '<span class="lg hib" role="img" aria-label="hiberus"><svg viewBox="0 0 554 412" aria-hidden="true"><use href="#hib"/></svg></span>',
   scrummanager: '<span class="lg sm" role="img" aria-label="Scrum Manager"><svg viewBox="0 0 100 60" aria-hidden="true"><use href="#sm"/></svg></span>'
