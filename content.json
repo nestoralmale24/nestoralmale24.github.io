@@ -142,32 +142,37 @@
         {
           "icon": "🏗️",
           "title": "Architecture",
-          "text": "Migrating monoliths to scalable microservices."
+          "text": "Migrating legacy monoliths to scalable Java / Spring Boot microservices."
         },
         {
           "icon": "🤖",
-          "title": "AI workflows",
-          "text": "Python + Generative AI for refactoring and business-logic modernization."
-        },
-        {
-          "icon": "🧠",
-          "title": "AI agents & prompts",
-          "text": "Creating and managing AI agents and prompts."
+          "title": "LLM-powered migrations",
+          "text": "Pipelines orchestrating OpenAI, Anthropic and Gemini to refactor code and modernize business logic."
         },
         {
           "icon": "🧩",
-          "title": "Agent skills & architectures",
-          "text": "Reusable skills for AI agents, MCP integrations and multi-agent workflows."
+          "title": "Agents & MCP",
+          "text": "MCP servers, reusable agent skills, prompt engineering and multi-agent workflows."
+        },
+        {
+          "icon": "⚡",
+          "title": "Backend & APIs",
+          "text": "Services and tooling in Python (FastAPI) and TypeScript / Node.js."
+        },
+        {
+          "icon": "☁️",
+          "title": "Cloud & CI/CD",
+          "text": "Automated build, test and deploy pipelines on AWS."
         },
         {
           "icon": "🧪",
           "title": "Testing",
-          "text": "Automated unit-test generation with AI assistance."
+          "text": "AI-generated unit tests integrated into the delivery pipeline."
         },
         {
           "icon": "📊",
           "title": "Big Data",
-          "text": "Combining architectural best practices with Big Data and AI pipelines."
+          "text": "Python data pipelines and Big Data workflows applied to AI projects."
         }
       ]
     },
