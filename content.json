@@ -316,6 +316,28 @@
       "more_label": "Show more",
       "items": [
         {
+          "date": "2026-12-24",
+          "title": "New certification: AWS Agentic AI Demonstrated",
+          "tag": "Certification",
+          "color": "#000000",
+          "text": "Issued by Amazon Web Services (AWS).",
+          "image": "",
+          "image_alt": "",
+          "url": "https://www.credly.com/badges/8ea1a476-05ea-4ff5-862c-67c1b8f3a5ee/linked_in_profile",
+          "link_label": "View credential"
+        },
+        {
+          "date": "2026-12-24",
+          "title": "New certification:  Evaluate Generative and Agentic Systems",
+          "tag": "Certification",
+          "color": "#F0B44C",
+          "text": "Issued by Google.",
+          "image": "",
+          "image_alt": "",
+          "url": "https://partner.skills.google/public_profiles/267ca3cc-d3d6-49b3-a807-4c008f0aba28/badges/30342626",
+          "link_label": "View credential"
+        },
+        {
           "date": "2026-12-09",
           "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
           "tag": "Certification",
@@ -366,6 +388,39 @@
           "featured": true,
           "pill": "Partner badge",
           "tagline": "Scoping, deploying, configuring and running Claude Code end-to-end for clients · 8 courses + capstone assessment · Valid until May 2027"
+        },
+        {
+          "title": "AWS Agentic AI Demonstrated",
+          "issuer": "Amazon Web Services (AWS)",
+          "logo": "",
+          "image": "/assets/amazon-web-services-logo.jpg",
+          "color": "#000000",
+          "url": "https://www.credly.com/badges/8ea1a476-05ea-4ff5-862c-67c1b8f3a5ee/linked_in_profile",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": "Evaluate Agents with Gemini",
+          "issuer": "Google",
+          "logo": "",
+          "image": "/assets/google-logo.jpg",
+          "color": "#F0B44C",
+          "url": "https://www.skills.google/public_profiles/267ca3cc-d3d6-49b3-a807-4c008f0aba28/badges/30351042",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
+        },
+        {
+          "title": " Evaluate Generative and Agentic Systems",
+          "issuer": "Google",
+          "logo": "",
+          "image": "/assets/google-logo.jpg",
+          "color": "#F0B44C",
+          "url": "https://partner.skills.google/public_profiles/267ca3cc-d3d6-49b3-a807-4c008f0aba28/badges/30342626",
+          "featured": false,
+          "pill": "",
+          "tagline": ""
         },
         {
           "title": "Oracle Fusion AI Agent Studio Certified Foundations Associate",
